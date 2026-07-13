@@ -1,0 +1,6 @@
+.DS_Store
+__MACOSX/
+chrome-extension/_metadata/
+logs/*.log
+node_modules/
+npm-debug.log*

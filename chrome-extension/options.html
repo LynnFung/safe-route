@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Safe Route 设置</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main>
+      <h1>Safe Route 内容安全规则</h1>
+      <p>内置规则会拦截成人网站。下方可加入额外的域名，一行一个。</p>
+      <p id="built-in" class="built-in" aria-live="polite"></p>
+      <p class="note">此扩展执行“拒绝”而非“直连”，因此会在 gHelper 等代理扩展分流前阻止请求。</p>
+      <label for="domains">自定义屏蔽域名</label>
+      <textarea id="domains" spellcheck="false" placeholder="example.com"></textarea>
+      <div class="actions">
+        <button id="save">保存并应用</button>
+        <output id="status" aria-live="polite"></output>
+      </div>
+      <section class="diagnostic" aria-labelledby="diagnostic-title">
+        <h2 id="diagnostic-title">规则自检</h2>
+        <p>输入域名即可在不访问网站的情况下，检查本扩展的规则是否会拦截它。</p>
+        <div class="actions">
+          <input id="test-domain" type="text" spellcheck="false" placeholder="javbus.com">
+          <button id="test" type="button">检查拦截</button>
+        </div>
+        <output id="test-status" aria-live="polite"></output>
+      </section>
+    </main>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

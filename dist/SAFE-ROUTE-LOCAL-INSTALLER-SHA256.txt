@@ -1,0 +1,2 @@
+ac4d5875f6bf5229ee0a27816aad55920894020d82ae8d7cb89dd771936fa094  safe-route-local-installer-0.1.0.zip
+3fd5a3d18ae00d60d07596f23ae9be7320c6560f14b1b7f25382af94d34bc4f3  safe-route-local-installer-0.1.0.dmg

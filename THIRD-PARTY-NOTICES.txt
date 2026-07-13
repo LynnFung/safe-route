@@ -1,0 +1,10 @@
+Safe Route 第三方规则来源说明
+
+成人域名分类数据来源：MetaCubeX/meta-rules-dat
+项目地址：https://github.com/MetaCubeX/meta-rules-dat
+许可证：GNU General Public License v3.0（GPL-3.0）
+许可证地址：https://github.com/MetaCubeX/meta-rules-dat/blob/master/LICENSE
+
+本产品包同时保留同步后的域名源列表 rules/category-porn.txt、生成脚本及构建校验信息，以便审计和复现 Chrome 规则文件。
+
+MetaCubeX 规则仓库还整合了多个上游公开项目。若将 Safe Route 用于公开商业分发，应在正式发布前对全部上游数据许可进行专项复核。

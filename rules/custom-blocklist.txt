@@ -1,0 +1,3 @@
+# One domain per line. This local policy overlay is reapplied automatically.
+# Examples:
+# example.invalid

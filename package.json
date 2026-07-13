@@ -1,0 +1,18 @@
+{
+  "name": "safe-route",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A local adult-content blocking rule pack for Mihomo / FlClash.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "status": "node bin/safe-route.mjs status",
+    "watch": "node bin/safe-route.mjs watch",
+    "install-guard": "node bin/install-launch-agent.mjs",
+    "geodata-check": "node bin/update-geodata.mjs --check",
+    "sync:adult-rules": "node bin/sync-adult-rules.mjs",
+    "build:chrome": "node bin/export-chrome-rules.mjs",
+    "test:chrome": "node --test test/chrome-extension.test.mjs",
+    "build:local-installer": "node bin/build-local-macos-installer.mjs"
+  }
+}

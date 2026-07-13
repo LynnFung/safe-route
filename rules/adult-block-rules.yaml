@@ -1,0 +1,17 @@
+# Safe Route adult-content block rules.
+# These rules are intentionally ordered before every subscription-provided rule.
+# CATEGORY-PORN is provided by Mihomo's configured GeoSite database.
+rules:
+  - GEOSITE,CATEGORY-PORN,REJECT
+  - DOMAIN-SUFFIX,javbus.com,REJECT
+  - DOMAIN-SUFFIX,javdb.com,REJECT
+  - DOMAIN-SUFFIX,pornhub.com,REJECT
+  - DOMAIN-SUFFIX,phncdn.com,REJECT
+  - DOMAIN-SUFFIX,xvideos.com,REJECT
+  - DOMAIN-SUFFIX,xnxx.com,REJECT
+  - DOMAIN-SUFFIX,redtube.com,REJECT
+  - DOMAIN-SUFFIX,youporn.com,REJECT
+  - DOMAIN-SUFFIX,youjizz.com,REJECT
+  - DOMAIN-SUFFIX,xhamster.com,REJECT
+  - DOMAIN-SUFFIX,spankbang.com,REJECT
+  - DOMAIN-SUFFIX,missav.com,REJECT
