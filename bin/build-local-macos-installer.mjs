@@ -230,6 +230,7 @@ async function main() {
 
   await mkdir(join(product, "bin"), { recursive: true });
   await cp(join(root, "README.txt"), join(product, "README.txt"));
+  await cp(join(root, "LICENSE.txt"), join(product, "LICENSE.txt"));
   await cp(join(root, "PRIVACY.txt"), join(product, "PRIVACY.txt"));
   await cp(join(root, "THIRD-PARTY-NOTICES.txt"), join(product, "THIRD-PARTY-NOTICES.txt"));
   await cp(join(root, "chrome-extension"), join(product, "chrome-extension"), { recursive: true });
@@ -244,6 +245,7 @@ async function main() {
   await writeExecutable(join(stage, "安装 Safe Route.command"), rootInstallerLauncher);
   await writeExecutable(join(stage, "卸载 Safe Route.command"), uninstallScript);
   await writeFile(join(stage, "README 本地安装.txt"), installReadme, "utf8");
+  await cp(join(root, "LICENSE.txt"), join(stage, "商业许可说明.txt"));
   await cp(join(root, "PRIVACY.txt"), join(stage, "隐私说明.txt"));
   await cp(join(root, "THIRD-PARTY-NOTICES.txt"), join(stage, "第三方规则来源.txt"));
 

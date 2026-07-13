@@ -77,3 +77,9 @@ outputs/safe-route-0.1.0.tgz            完整 MVP 打包文件
 十、本地 macOS 安装包
 
 执行 npm run build:local-installer 后，会生成带图标的 DMG 与 ZIP 本地安装包。安装包会检查 FL Clash 和 Node.js 20+，显示将要保护的配置文件，并在用户输入 y 确认后才写入规则和安装守护服务。当前 MVP 安装包未签名；正式商业发布需要 Apple Developer ID 签名和公证。
+
+十一、商业许可状态
+
+Safe Route 0.1.0 是本地 MVP，不是已经完成商业合规审核的正式商业版。本产品自有代码、图标、文档和包装目前按 LICENSE.txt 中的 source-available 条款发布；未经单独书面授权，不默认授予第三方商业再分发、白标销售、应用商店上架或闭源集成授权。
+
+规则数据包含 MetaCubeX/meta-rules-dat 来源，许可证为 GPL-3.0。公开商业分发前，应先完成 GPL-3.0 义务核查和全部上游规则来源复核。

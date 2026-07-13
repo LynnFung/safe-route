@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "A local adult-content blocking rule pack for Mihomo / FlClash.",
+  "license": "SEE LICENSE IN LICENSE.txt",
   "type": "module",
   "scripts": {
     "test": "node --test",

@@ -1,0 +1,34 @@
+Safe Route Source-Available License Notice
+
+Version: 0.1.0 MVP
+Copyright (c) 2026 Safe Route contributors. All rights reserved.
+
+This repository is published for review, local testing, internal evaluation, and product validation.
+
+Unless a separate written commercial license is granted by the copyright holder, this notice does not grant permission to:
+
+- sell Safe Route as a standalone product;
+- redistribute Safe Route as part of a paid package;
+- publish Safe Route in an app store or extension marketplace under another party's account;
+- offer Safe Route as a white-label or managed service product;
+- integrate Safe Route into a closed-source commercial product;
+- remove product, copyright, license, privacy, or third-party attribution notices.
+
+Permitted evaluation use:
+
+- view the source code;
+- run the software locally for personal, family, or internal testing;
+- inspect, audit, and benchmark the implementation;
+- fork the repository under the permissions already provided by GitHub's platform terms.
+
+Third-party components and rule data are not relicensed by this notice. They remain under their own licenses.
+
+Important third-party notice:
+
+Safe Route includes adult-domain classification data derived from MetaCubeX/meta-rules-dat, which is licensed under GNU General Public License v3.0 (GPL-3.0). See THIRD-PARTY-NOTICES.txt for source and license details.
+
+Commercial release status:
+
+Safe Route 0.1.0 is an MVP and has not completed final commercial licensing, open-source compliance, Apple Developer ID signing, Apple notarization, Chrome Web Store review, or legal review. Do not treat this repository as a ready-to-resell commercial distribution until those steps are completed.
+
+This notice is a product licensing notice, not legal advice.
