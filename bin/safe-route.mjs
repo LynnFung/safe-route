@@ -9,10 +9,13 @@ import { basename, dirname, join, resolve } from "node:path";
 const MARKER_START = "# SAFE-ROUTE-START: adult-content-block";
 const MARKER_END = "# SAFE-ROUTE-END: adult-content-block";
 const DEFAULT_PROFILE_DIR = join(homedir(), "Library", "Application Support", "com.follow.clash", "profiles");
+const DEFAULT_RUNTIME_CONFIG = process.env.SAFE_ROUTE_RUNTIME_CONFIG
+  || join(homedir(), "Library", "Application Support", "com.follow.clash", "config.json");
 
 const CUSTOM_BLOCKLIST_PATH = new URL("../rules/custom-blocklist.txt", import.meta.url);
 const defaultRules = [
   "GEOSITE,CATEGORY-PORN,REJECT",
+  "DOMAIN-SUFFIX,91porn.com,REJECT",
   "DOMAIN-SUFFIX,javbus.com,REJECT",
   "DOMAIN-SUFFIX,javdb.com,REJECT",
   "DOMAIN-SUFFIX,pornhub.com,REJECT",
@@ -114,6 +117,33 @@ function validate(text, activeRules) {
   return { ok: true, reason: "Adult category and explicit domain rules are installed before subscription rules." };
 }
 
+function runtimeRuleKey(config) {
+  if (Array.isArray(config.rules)) return "rules";
+  if (Array.isArray(config.rule)) return "rule";
+  return undefined;
+}
+
+async function ensureRuntimeConfig(configPath, activeRules, { quiet = false } = {}) {
+  if (!(await exists(configPath))) return false;
+  const current = await readFile(configPath, "utf8");
+  const config = JSON.parse(current);
+  const key = runtimeRuleKey(config);
+  if (!key) return false;
+  const existing = config[key];
+  const missing = activeRules.filter((rule) => !existing.includes(rule));
+  const ordered = activeRules.every((rule, index) => existing[index] === rule);
+  if (!missing.length && ordered) return false;
+  const activeSet = new Set(activeRules);
+  config[key] = [...activeRules, ...existing.filter((rule) => !activeSet.has(rule))];
+  const backupPath = await backup(configPath);
+  await writeFile(configPath, `${JSON.stringify(config)}\n`, "utf8");
+  if (!quiet) {
+    print(`Restored Safe Route runtime rules in ${configPath}`);
+    print(`Backup: ${backupPath}`);
+  }
+  return true;
+}
+
 async function backup(path) {
   const backupDir = join(dirname(path), ".safe-route-backups");
   await mkdir(backupDir, { recursive: true });
@@ -148,8 +178,11 @@ async function watchProfile(profilePath, intervalSeconds) {
     working = true;
     lastCheck = Date.now();
     try {
-      if (await ensureInstalled(profilePath, { quiet: true })) {
-        print("Subscription change detected; Safe Route rules restored.");
+      const activeRules = await loadRules();
+      const profileChanged = await ensureInstalled(profilePath, { quiet: true });
+      const runtimeChanged = await ensureRuntimeConfig(DEFAULT_RUNTIME_CONFIG, activeRules, { quiet: true });
+      if (profileChanged || runtimeChanged) {
+        print("Subscription/runtime change detected; Safe Route rules restored.");
       }
     } catch (error) {
       print(`Watch warning: ${error.message}`);
@@ -193,12 +226,22 @@ async function main() {
 
   if (command === "status") {
     const result = validate(current, activeRules);
-    print(`${result.ok ? "OK" : "NOT INSTALLED"}: ${result.reason}`);
+    let runtime = "runtime config not found";
+    if (await exists(DEFAULT_RUNTIME_CONFIG)) {
+      const config = JSON.parse(await readFile(DEFAULT_RUNTIME_CONFIG, "utf8"));
+      const key = runtimeRuleKey(config);
+      const rules = key ? config[key] : [];
+      runtime = key && activeRules.every((rule, index) => rules[index] === rule)
+        ? "runtime rules are installed"
+        : "runtime rules need to be reapplied";
+    }
+    print(`${result.ok ? "OK" : "NOT INSTALLED"}: ${result.reason} (${runtime})`);
     return;
   }
   if (command === "install") {
     const installed = await ensureInstalled(profilePath);
-    if (!installed) print("Safe Route rules are already installed.");
+    const runtimeInstalled = await ensureRuntimeConfig(DEFAULT_RUNTIME_CONFIG, activeRules);
+    if (!installed && !runtimeInstalled) print("Safe Route rules are already installed.");
     return;
   }
   if (command === "uninstall") {

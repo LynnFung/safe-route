@@ -14,7 +14,7 @@ Safe Route 由两部分组成：
 二、已内置的保护
 
 - 成人内容分类库：6,512 条域名规则，来源为 MetaCubeX GeoSite 的 category-porn 分类。
-- 明确域名：包含 JavBus、JavDB、Pornhub、XVideos、XNXX、RedTube、YouPorn、XHamster、SpankBang、MissAV 等。
+- 明确域名：包含 91porn、JavBus、JavDB、Pornhub、XVideos、XNXX、RedTube、YouPorn、XHamster、SpankBang、MissAV 等。
 - 自定义黑名单：可在 Chrome 扩展设置页面逐行添加域名；规则同时匹配该域名及其子域名。
 
 三、已完成的本机验证

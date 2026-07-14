@@ -3,6 +3,7 @@
 # CATEGORY-PORN is provided by Mihomo's configured GeoSite database.
 rules:
   - GEOSITE,CATEGORY-PORN,REJECT
+  - DOMAIN-SUFFIX,91porn.com,REJECT
   - DOMAIN-SUFFIX,javbus.com,REJECT
   - DOMAIN-SUFFIX,javdb.com,REJECT
   - DOMAIN-SUFFIX,pornhub.com,REJECT
